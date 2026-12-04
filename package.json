@@ -5,12 +5,13 @@
     "license": "ISC",
     "author": "Yoda and Hugo Q.",
     "type": "module",
-    "main": "src/app.js",
+    "main": "src/server.js",
     "scripts": {
         "dev": "node --watch .",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "dependencies": {
+        "dotenv": "^18.0.10",
         "express": "^5.3.0",
         "express-handlebars": "^10.0.0"
     }

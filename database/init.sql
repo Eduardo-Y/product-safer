@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS produtos (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    marca VARCHAR(30) NOT NULL,
+    preco_unitario DECIMAL DEFAULT(10, 2),
+    estoque_atual INT DEFAULT(0) CHECK(estoque_atual >= 0),
+    data_vencimento DATE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS entradas (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    produto_id INT REFERENCES produtos(id) ON DELETE RESTRICT,
+    quantidade INT NOT NULL CHECK(quantidade > 0),
+    data DATE DEFAULT(CURRENT_DATE)
+);
+
+CREATE TABLE IF NOT EXISTS saidas (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    produto_id INT REFERENCES produtos(id) ON DELETE RESTRICT,
+    quantidade INT NOT NULL CHECK(quantidade > 0),
+    data DATE DEFAULT(CURRENT_DATE)
+);
